@@ -3,6 +3,7 @@
 日本語 | [English](./README.en.md)
 
 WordPress プラグイン・テーマの `.po` ファイルを日本語に翻訳する際に、`#, gp-priority: low` フラグが付いたエントリーを**翻訳せずにスキップする** [Claude Skill](https://www.anthropic.com/news/skills) です。
+特にReadmeの更新履歴に付加されているものが対象です(割合が多いため)。
 
 [translate.wordpress.org](https://translate.wordpress.org/) から Export した readme の `.po`(Stable Readme)では、changelog の項目などに次のようなフラグが付いています。これらは優先度が低いため、翻訳対象から外します。
 
