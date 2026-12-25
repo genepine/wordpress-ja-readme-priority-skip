@@ -3,7 +3,6 @@
 日本語 | [English](./README.en.md)
 
 WordPress プラグイン・テーマの `.po` ファイルを日本語に翻訳する際に、`#, gp-priority: low` フラグが付いたエントリーを**翻訳せずにスキップする** [Claude Skill](https://www.anthropic.com/news/skills) です。
-特にReadmeの更新履歴に付加されているものが対象です(割合が多いため)。
 
 [translate.wordpress.org](https://translate.wordpress.org/) から Export した readme の `.po`(Stable Readme)では、changelog の項目などに次のようなフラグが付いています。これらは優先度が低いため、翻訳対象から外します。
 
@@ -14,7 +13,7 @@ msgid "TWEAK: Updated some affected code fragments to satisfy the WordPress.Secu
 msgstr ""
 ```
 
-[`wordpress-ja-translation-guide`](https://github.com/rocket-martue/wordpress-ja-translation-guide/) の追加スキルとして作られており、「どのエントリーを翻訳しないか」の判定だけを担当します。翻訳に進むエントリーの表記・訳語ルールは `wordpress-ja-translation-guide` に従います。
+[`wordpress-ja-translation-guide`](https://github.com/) の追加スキルとして作られており、「どのエントリーを翻訳しないか」の判定だけを担当します。翻訳に進むエントリーの表記・訳語ルールは `wordpress-ja-translation-guide` に従います。
 
 ## このSkillがやること
 
@@ -75,7 +74,7 @@ SKIP: 上記のエントリーは翻訳対象から外してください
 
 ## 注意事項
 
-- このSkillは `.po` のフラグだけを見ます。`apply_translations.py` の `--list` や `po_chunk.py` は `gp-priority: low` を区別しないため、該当エントリーが未翻訳として一覧に出ます。`check_gp_priority.py --json` の msgid と照合して除外してください
+- このSkillは `.po` のフラグだけを見ます。`po_chunk.py` は `--skip-low` を付けると該当エントリーを除外します(`gp-priority: low` と完全に同じ表記のみ)。`apply_translations.py` の `--list` は区別しないため、`check_gp_priority.py --json` の msgid と照合して除外してください
 - スキップしたエントリーは未翻訳のまま残るため、translate.wordpress.org 上では未翻訳として表示され続けます
 - このSkillはスキップの判定だけを行います。翻訳に進んだエントリーの訳文はドラフトであり、`translate.wordpress.org` への反映は、必ず人間によるレビューを経てから行ってください
 
@@ -121,7 +120,7 @@ python -m unittest discover -s tests
 
 ## 貢献
 
-判定ルールの誤りや、`.po` で見つかった別の書き方のフラグがあれば、[`CONTRIBUTING.md`](./CONTRIBUTING.md) を参照のうえ、Issue・Pull Requestを歓迎します。
+判定ルールの誤りや、`.po` で見つかった別の書き方のフラグがあれば、Issue・Pull Requestを歓迎します。
 
 ## ライセンス
 
