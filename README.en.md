@@ -13,7 +13,7 @@ msgid "TWEAK: Updated some affected code fragments to satisfy the WordPress.Secu
 msgstr ""
 ```
 
-It is an add-on for [`wordpress-ja-translation-guide`](https://github.com/rocket-martue/wordpress-ja-translation-guide/) and only decides which entries not to translate. The remaining entries follow the notation and word-choice rules of `wordpress-ja-translation-guide`.
+It is an add-on for [`wordpress-ja-translation-guide`](https://github.com/) and only decides which entries not to translate. The remaining entries follow the notation and word-choice rules of `wordpress-ja-translation-guide`.
 
 > [!NOTE]
 > This English README is a summary. The Skill itself (`SKILL.md`) is written in Japanese. For script options and developer details, see the [Japanese README](./README.md).
@@ -66,7 +66,7 @@ The reported line number is the flag line. `--json` outputs an array of `line` /
 
 ## Notes
 
-- `apply_translations.py --list` and `po_chunk.py` in `wordpress-ja-translation-guide` do not distinguish `gp-priority: low`, so flagged entries show up as untranslated. Match them against the msgids from `check_gp_priority.py --json` and exclude them
+- `po_chunk.py` in `wordpress-ja-translation-guide` excludes flagged entries with `--skip-low` (exact `gp-priority: low` spelling only). `apply_translations.py --list` does not distinguish them, so match its output against the msgids from `check_gp_priority.py --json` and exclude them
 - Skipped entries stay untranslated, so they keep showing as untranslated on translate.wordpress.org
 - This Skill only decides what to skip. Translations of the remaining entries are **drafts**, and a human must review them before they go to translate.wordpress.org
 
@@ -83,7 +83,7 @@ Release `.skill` files are built by GitHub Actions (`.github/workflows/release.y
 
 ## Contributing
 
-Issues and pull requests are welcome if you find a mistake in the rules or a differently written flag in a `.po` file. See [`CONTRIBUTING.md`](./CONTRIBUTING.md) (in Japanese).
+Issues and pull requests are welcome if you find a mistake in the rules or a differently written flag in a `.po` file.
 
 ## License
 
